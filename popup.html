@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      width: 380px;
+      padding: 14px;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      margin: 0;
+      font-size: 12px;
+    }
+    h3 { margin: 0 0 10px; font-size: 14px; }
+    h4 {
+      margin: 0 0 8px;
+      font-size: 12px;
+      color: #cbd5e1;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    button {
+      width: 100%;
+      padding: 8px 10px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 12px;
+      cursor: pointer;
+      background: #4f46e5;
+      color: white;
+      transition: background 0.15s ease;
+    }
+    button:hover:not(:disabled) { background: #4338ca; }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    button.off { background: #334155; }
+    button.secondary {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #e2e8f0;
+      font-weight: 500;
+      padding: 6px 8px;
+    }
+    button.secondary:hover:not(:disabled) { background: #334155; }
+
+    .divider {
+      height: 1px;
+      background: #1e293b;
+      margin: 14px 0;
+    }
+    .row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+      align-items: center;
+    }
+    .row > * { flex: 1; }
+    label {
+      display: block;
+      font-size: 11px;
+      color: #94a3b8;
+      margin-bottom: 3px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #f8fafc;
+      font-size: 12px;
+      font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #6366f1;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 54px;
+      max-height: 120px;
+      font-size: 11px;
+    }
+    .field { margin-bottom: 8px; }
+    .hidden { display: none; }
+
+    details {
+      background: #111827;
+      border: 1px solid #1e293b;
+      border-radius: 6px;
+      padding: 6px 8px;
+      margin-bottom: 8px;
+    }
+    summary {
+      cursor: pointer;
+      color: #94a3b8;
+      font-size: 11px;
+      font-weight: 600;
+      user-select: none;
+    }
+    details[open] summary { margin-bottom: 8px; }
+
+    .status {
+      font-size: 11px;
+      color: #94a3b8;
+      margin: 8px 0 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .status-badge {
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 600;
+      background: #1e293b;
+      color: #cbd5e1;
+    }
+    .status-badge.ok { background: #064e3b; color: #6ee7b7; }
+    .status-badge.warn { background: #78350f; color: #fcd34d; }
+    .status-badge.err { background: #7f1d1d; color: #fca5a5; }
+    .status-badge.run { background: #312e81; color: #c7d2fe; }
+
+    #output {
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      line-height: 1.4;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 190px;
+      overflow-y: auto;
+      min-height: 60px;
+    }
+
+    .metrics {
+      margin-top: 8px;
+      background: #1e293b;
+      border-radius: 6px;
+      padding: 8px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      font-size: 11px;
+    }
+    .metric {
+      background: #0f172a;
+      border-radius: 4px;
+      padding: 5px 6px;
+    }
+    .metric-label {
+      color: #64748b;
+      font-size: 10px;
+      margin-bottom: 2px;
+    }
+    .metric-value {
+      color: #f8fafc;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .metric-value.ok { color: #34d399; }
+    .metric-value.no { color: #fbbf24; }
+    .metric-value.err { color: #f87171; }
+    .tokens-row {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: space-between;
+      color: #cbd5e1;
+      font-size: 11px;
+      padding-top: 2px;
+    }
+    .error-note {
+      margin-top: 6px;
+      font-size: 11px;
+      color: #fca5a5;
+      background: rgba(127, 29, 29, 0.25);
+      border: 1px solid #7f1d1d;
+      border-radius: 6px;
+      padding: 6px 8px;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+  <h3>Semantic Scroll Anchor</h3>
+  <button id="toggleBtn">Enable Anchor</button>
+
+  <div class="divider"></div>
+
+  <h4>LLM Page Analyzer</h4>
+
+  <div class="field">
+    <label for="providerSelect">Model Provider</label>
+    <select id="providerSelect">
+      <option value="gemini">Gemini Flash (API)</option>
+      <option value="ollama">Ollama (Local)</option>
+    </select>
+  </div>
+
+  <details id="configDetails">
+    <summary>Model &amp; API Settings</summary>
+
+    <div id="geminiConfig">
+      <div class="field">
+        <label for="geminiApiKey">Gemini API Key</label>
+        <input id="geminiApiKey" type="password" placeholder="AIza..." autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="geminiModel">Gemini Model</label>
+        <input id="geminiModel" type="text" value="gemini-3.5-flash-lite" />
+      </div>
+    </div>
+
+    <div id="ollamaConfig" class="hidden">
+      <div class="field">
+        <label for="ollamaUrl">Ollama Base URL</label>
+        <input id="ollamaUrl" type="text" value="http://localhost:11434" />
+      </div>
+      <div class="field">
+        <label for="ollamaModel">Ollama Model</label>
+        <input id="ollamaModel" type="text" value="llama3.2" />
+      </div>
+    </div>
+  </details>
+
+  <div class="field">
+    <label for="customText">Optional text override (leave blank to read current page/selection)</label>
+    <textarea id="customText" placeholder="Paste text here to test, or leave blank to analyze the active tab..."></textarea>
+  </div>
+
+  <div class="row">
+    <button id="analyzeBtn">Analyze Page (JSON Stream)</button>
+  </div>
+
+  <div class="status">
+    <span id="statusText">Idle</span>
+    <span id="statusBadge" class="status-badge">Ready</span>
+  </div>
+
+  <pre id="output">// Streamed JSON response will appear here...</pre>
+  <div id="errorNote" class="error-note hidden"></div>
+
+  <div class="metrics">
+    <div class="metric">
+      <div class="metric-label">Latency</div>
+      <div class="metric-value" id="metricLatency">—</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">Valid 1st Try</div>
+      <div class="metric-value" id="metricValidFirst">—</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">Attempts</div>
+      <div class="metric-value" id="metricAttempts">—</div>
+    </div>
+    <div class="tokens-row">
+      <span>Tokens (in / out / total):</span>
+      <strong id="metricTokens">—</strong>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

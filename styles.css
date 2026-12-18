@@ -1,0 +1,263 @@
+.ssa-block {
+  transition: opacity 0.35s ease, transform 0.35s ease, filter 0.35s ease,
+              border-left-color 0.25s ease;
+  border-left: 3px solid transparent;
+  background-color: transparent !important;
+  background: none !important;
+  padding-left: 12px;
+  border-radius: 4px;
+}
+
+/* Dimmed state for non-active blocks */
+body.ssa-enabled .ssa-block:not(.ssa-active) {
+  opacity: 0.38;
+  background: none !important;
+  border-left-color: transparent !important;
+}
+
+/* Stronger dimming when skimming fatigue is detected */
+body.ssa-enabled.ssa-skimming .ssa-block:not(.ssa-active) {
+  opacity: 0.22;
+  filter: blur(0.6px);
+}
+
+/* Active semantic anchor */
+body.ssa-enabled .ssa-block.ssa-active {
+  opacity: 1;
+  border-left-color: #6366f1;
+  background: none !important;
+  transform: translateX(4px);
+}
+
+/* Subtle rhythm status pill */
+#ssa-hud {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 999999;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: #ffffff;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+body.ssa-enabled #ssa-hud {
+  opacity: 1;
+}
+
+/* Sticky Notepad for LLM Analysis */
+#ssa-sticky-note {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 310px;
+  min-width: 220px;
+  min-height: 120px;
+  max-width: 85vw;
+  max-height: 85vh;
+  z-index: 1000000;
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #e2e8f0;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 12px;
+  box-shadow: 0 16px 36px rgba(2, 6, 23, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 12px;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.ssa-note-resizer {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 14px;
+  height: 14px;
+  cursor: nwse-resize;
+  z-index: 2;
+  background: linear-gradient(
+    135deg,
+    transparent 45%,
+    rgba(148, 163, 184, 0.55) 45%,
+    rgba(148, 163, 184, 0.55) 58%,
+    transparent 58%,
+    transparent 74%,
+    rgba(148, 163, 184, 0.55) 74%,
+    rgba(148, 163, 184, 0.55) 87%,
+    transparent 87%
+  );
+  border-radius: 0 0 10px 0;
+}
+
+#ssa-sticky-note.ssa-note-minimized .ssa-note-resizer {
+  display: none;
+}
+
+#ssa-sticky-note.ssa-note-minimized {
+  max-height: none;
+  min-height: 0;
+  height: auto !important;
+  width: 220px;
+}
+
+#ssa-sticky-note.ssa-note-minimized .ssa-note-body,
+#ssa-sticky-note.ssa-note-minimized .ssa-note-footer {
+  display: none;
+}
+
+.ssa-note-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  background: rgba(30, 41, 59, 0.85);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  cursor: grab;
+  user-select: none;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.ssa-note-header:active {
+  cursor: grabbing;
+}
+
+.ssa-note-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  font-size: 12px;
+  letter-spacing: 0.01em;
+}
+
+.ssa-note-badge {
+  font-size: 10px;
+  font-weight: 500;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: transparent;
+  color: #94a3b8;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  white-space: nowrap;
+}
+
+.ssa-note-badge.ok,
+.ssa-note-badge.warn,
+.ssa-note-badge.err,
+.ssa-note-badge.run {
+  background: transparent;
+  color: #cbd5e1;
+  border-color: rgba(148, 163, 184, 0.3);
+}
+
+.ssa-note-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.ssa-note-btn {
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(15, 23, 42, 0.5);
+  color: #cbd5e1;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.ssa-note-btn:hover {
+  background: rgba(71, 85, 105, 0.65);
+  color: #f8fafc;
+}
+
+.ssa-note-body {
+  padding: 12px 13px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 40px;
+  word-break: break-word;
+}
+
+.ssa-note-heading {
+  font-size: 13px;
+  font-weight: 700;
+  color: #f8fafc;
+  margin: 0 0 6px;
+}
+
+.ssa-note-summary {
+  margin: 0 0 9px;
+  color: #cbd5e1;
+}
+
+.ssa-note-list {
+  margin: 0 0 9px;
+  padding-left: 17px;
+  color: #e2e8f0;
+}
+
+.ssa-note-list li {
+  margin-bottom: 4px;
+}
+
+.ssa-note-list li::marker {
+  color: #94a3b8;
+}
+
+.ssa-note-meta {
+  display: inline-block;
+  font-size: 11px;
+  color: #94a3b8;
+  font-weight: 400;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.ssa-note-raw {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 12px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  color: #e2e8f0;
+}
+
+.ssa-note-error {
+  margin-top: 8px;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  border: none;
+  color: #cbd5e1;
+  font-size: 11px;
+}
+
+.ssa-note-footer {
+  padding: 7px 11px;
+  background: rgba(2, 6, 23, 0.55);
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+  font-size: 10px;
+  color: #94a3b8;
+  font-variant-numeric: tabular-nums;
+}

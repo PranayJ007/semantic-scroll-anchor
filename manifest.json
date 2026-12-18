@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Semantic Scroll Anchor",
+  "version": "1.0.0",
+  "description": "Tracks reading rhythm and dynamically adjusts webpage focus to prevent skimming fatigue.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://generativelanguage.googleapis.com/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Semantic Scroll Anchor"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
